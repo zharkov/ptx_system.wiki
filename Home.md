@@ -1,0 +1,143 @@
+
+# PTX System: Interactive Drawing
+
+ The PTX system has two aims. First, from it aims at giving a useful description of plain stroke based drawings based on area shape, color and relation between shapes (proximity, composure…). Second, it aims at give a structure that helps using this image to description process in order to create interactive experiences with projection on what you're drawing (wall, paper on table, food, T shirt… you name it).
+
+In this documentation, we'll expect a setup where you have a projector projecting upon a surface, and a webcam pointing in the same direction so your main surface is both projected upon and captured by the webcam.
+
+The library is defined in 5 parts:
+
+
+
+*   **The core** is feed a rectangular image. It will analyses it and give you back a list of areas. Each area has a list of all pixels forming its surface, all pixel forming its perimetre, its center (weighted by pixel), color, shape description, relation to other areas and many other things you'll find explicited elsewhere.
+*   **Cam + Trapeze** will allow you to use a picture directly from the camera (and help you selecting which section of the camera you want to analyze)
+*   **Keystone** has a mirror aim : to allow you to project back what you want to draw on top of what you scanned with the camera. Useful when the camera and video projector is not perfectly aligned. So always.
+*   **Configuration Interface** In the best of the world, everything would work out of the box. This one is for all the other cases. It will help you parametrise everything and diagnose when you're having issues.
+*   **Template** That's the part of the code that is kept in main, and is of tremendously helpful to handle all of those elements. If the configuration interface is your big brother, that's the mother...
+
+While you might think you only need, the cores, odds are that you'll need the configuration interface, and probably the cam/trapeze and keystone too (unless you use other solution instead of them).
+
+For now, we consider it to be a whole (take one, take all). If the demand emerge, we'll think of separating the modules so that people can use whatever other solution they want.
+
+
+
+
+# Getting Started
+
+We expect you here to aim for the whole shebang: from the paper (camera) to the paper (projector) with a 1:1 scale. For that, you need to to the following step (each describe in its own section) in order. Some of those steps are meant to be automated in later updates.
+
+The only requirement, beyond having a recent (to the day of writing = ver3) version of processing, is to have installed the official processing video library.
+
+First, launch a working template, and start the configuration there.
+
+1.  **Mire** First your aim is to be sure you're projecting a rectangle on your projection surface (for now, we'll suppose you project on a table). When not projecting perfectly frontaly, the image is distorted, and we use the mire (in config menu) to help setting up the keystone to get a rectangle.
+1.  **Camera** Once you're projecting right, what we want is to select the region of interest (ROI) of the camera (in the config menu). Once this selection is done, we then need to correct the geometric deformation.
+1.  **Colors** Now that the optical configuration is done, you need to make sure the recognition is OK. This means dealing with signal/noise to get the drawing, then selecting the range of colors you want.
+1.  **Have fun** Obviously the most important step, don't mess it up!
+
+Getting a picture of the camera is not always straightforward, especially with the flickering of the video projector. A recommendation is to have a software on the side helping fidgeting with the parameters of your camera. You should get rid of "auto white balance", "auto exposure" and "auto gain" / "auto zoom" if you have them. Basically go manual. Then play with the exposure to have a "decent" picture. A recommendation of such software on Linux is "Video4Linux" and its control panel.
+
+
+## Config Menu
+
+When using the library, one key is set to trigger the config menu. In it, you will have three different mode. One will be the Mire, one will be the Camera, and the other is Recognition, which is a whole mode about image recognition.
+
+In this mode, the keys you defined for your projects don't apply anymore, a new set of keys to modify parameters of the program. When making sense, we try to use the "Shift = inverse" paradigm. If "k" move to the left, "K" will move to the right. These parametre are stored as JSON in a config.JSON files. Some times it might be easier to edit directly this file (either for big modification, or to reset things). 
+
+The main keys to navigate are as follow :
+
+  * Key "2" = Mire Mode
+  * Key "3" = Camera mode (pressing it again will switch within the two camera modes)
+  * Key "4" = Recognition mode (pressing it again will switch within the multiple Recognition modes)
+  * Key "6" = testing on an image (the image is always "./data/drawTst_A.png" for now)
+  * Key "7" = Debugging mode. It displays value and the mode you're in. Pressing it multiple time will vary the kind of information displayed.
+  * Key "8" = Update the camera (without scanning the picture)
+  * Key "9" = Scan the picture saved, without updating the camera.
+  * Key "0" = Complete Scan (update camera, scan drawing)
+  * Key "w" = Saving the present configuration in the "./data/config.json" file
+  * Key "x" = Loading the configuration from the "./data/config.json" file
+
+
+## Mire
+
+Your aim here is to have a rectangle projected. For that, you will move around the actual projection (represented by the mire in this mode). You can translate and rotate along all 3 axis, and control the ratio of the displayed rectangle.
+
+  * Keys "k, l, m, o, i, p" = moving the rectangle along X, Y and Z axis
+  * Keys "u/U"  = changing the ratio of the rectangle
+  * Keys "K, L, O, M, I, P"  = rotating the rectangle along X, Y and Z axis
+
+First you should center the red cross on the center, then scale things up, and finish by aligning the borders.
+
+
+## Camera
+
+There are two camera mode. One where you see the whole camera, the other when you have only the ROI. In this situation, we only want to update the camera, not scan completely (because it would take way more time). So we use the key "8" and not the key "0" to update what the camera see.
+
+First of all, you need to select not only the camera you want to use, but its mode (resolution + fps). For that, processing will start by outputting at the beginning of the program all possible camera configuration. At the beginning of each line is a number, the id of the configuration. Open the config.json file, search for "idCam" and replace the value in the JSON with the number of the camera configuration you want.
+
+You begin in the first mode, where you can "click" to select the four point of a quadrilateral defining the ROI.
+
+Then you play with v and b (inverse: V and B) to make modification on the optical deformation. It takes a bit of practice to see how it's working… if you mess things up, you can press "n" for resetting things.
+
+
+## Colors
+
+Now you should have a "1:1" ratio between the drawing and the projection. It's time to deal with color regognition. What you want here is two main things. Firstly, to manage to isolate the signal (the drawing) from the noise (the background). Secondly, to manage to segregate the colors of your choice.
+
+In this mode, it can be useful to not do a full scan (Key "0") but just an update of the current picture (Key "9"). It can accelerate the setup.
+
+The Recognition mode is separated in 7 mode
+
+
+
+1.  **Gray level**
+ * You can here control how bright will be the flash when you scan.
+ * Key "e/E" modify how bright is the top of the flash.
+ * Key "r/R" modify how bright is the bottom of the flash.
+
+2.  **ROI**
+ * This mode will display again what you're getting from the camera. Similar to the "zoomed" mode of the camera mode. Nothing much to say or play with here.
+
+3.  **Back**
+  * Here you will separate signal from noise. We do so by filtering upon the saturation value. If it's colored, then it's of interest. Sp let's not draw in gray!
+  * Key "z/Z" = changing the threshold for the saturation. Good values are around 0.2 and 0.35.
+  * Legacy code have that Key "a/A" is used for brightness threshold, but it has never been of much use. Put that value at max if it's not the case.
+
+4.  **Color**
+  * Here you want to define the colors you want to have. Right now we're forced to have 4 colors. If you want less, just make an empty interval for one. If you want more… ask us!
+  * In this mode you will see three things. A chromatic wheel in the middle. An histograms of frequency of each hue in the drawing. And some intervals of colors. Those are the intervals defining which colors you want. You can see a white cursor on one of the boundaries of the histograms. This will help you defining the intervals of colors you want.
+  * Key "q/Q" = moving around the cursor between all the boundaries
+  * Key "s/S" = changing the value of the cursor (and hence altering the intervals themselves)
+
+5.  **Area**
+  * In this mode, you're not seeing the altered camera pictured anymore, you see how the areas (and their colors) are being displayed. This is what will be used in your project.
+
+6.  **Contour**
+  * Helps seeing how the contours of the shape are getting recognised. Diagnostic tool nothing to act upon in this mode.
+
+7.  **Oriented**
+  * Nothing much here, work in progress
+
+## 
+
+
+# How to code with PTX?
+
+Here we first describe the API, what is meant to be used from the exterior, would that be in the core itself, or through the templates helping making it happen. Then we'll make a list of the main functions present in the library. A more exhaustive description can be (will be…) found in the javadoc once ready!
+
+
+## API
+
+We consider here that the setup is done, and everything is working properly. If it's the case, you will mainly be using one function: **myPtxInter.getListArea()**. It will return a list of **area** objects. While I invite you to read this simple class, we'll see here its main elements.
+
+
+
+*   **int id** is the unique identifiant of the area,
+*   **int hue** is a value between 0 and 360, defining the hue of the area,
+*   **int colId** is an identifiant corresponding to the interval of color you chose,
+*   **vec2i** **center** is a vec2i object, center of the area,
+*   **ArrayList<vec2i> posXY** is an arraylist of all the pixels contained in the area,
+*   **area_shape myShape** is an enum describing the shape (DOT, LINE, GAP, FILL)
+*   **ArrayList< ArrayList<vec2i> > listContour** is, as expected, a list of all the contour (inner or outside) of the area. The first one is the outer contour. The other ones are the holes inside the area. So if there is only one contour, there is no hole in the area.
+
+Somewhere we have the distance between areas and if one is inside another. This will be released in an upcoming update.
