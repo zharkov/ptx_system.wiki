@@ -46,38 +46,32 @@ In this mode, the keys you defined for your projects don't apply anymore, a new 
 
 The main keys to navigate are as follow :
 
-  * Key "2" = Mire Mode
-  * Key "3" = Camera mode (pressing it again will switch within the two camera modes)
-  * Key "4" = Recognition mode (pressing it again will switch within the multiple Recognition modes)
-  * Key "6" = testing on an image (the image is always "./data/drawTst_A.png" for now)
-  * Key "7" = Debugging mode. It displays value and the mode you're in. Pressing it multiple time will vary the kind of information displayed.
-  * Key "8" = Update the camera (without scanning the picture)
-  * Key "9" = Scan the picture saved, without updating the camera.
-  * Key "0" = Complete Scan (update camera, scan drawing)
-  * Key "w" = Saving the present configuration in the "./data/config.json" file
-  * Key "x" = Loading the configuration from the "./data/config.json" file
+  * Key **F1** = Core mode, where your code will be played and shown
+  * Key **F2** = Mire Mode
+  * Key **F3** = Camera mode (pressing it again will switch within the two camera modes)
+  * Key **F4** = Recognition mode (pressing it again will switch within the multiple Recognition modes)
+  * Key **F6** = testing on an image (the test image should be at "./data/testDrawing.png")
+  * Key **F7** = Debugging mode. It displays value and the mode you're in. Pressing it multiple time will vary the kind of information displayed.
+  * Key **F8** = Update the camera (without scanning the picture)
+  * Key **F9** = Scan the picture saved, without updating the camera.
+  * Key **F10** = Complete Scan (update camera, scan drawing)
+  * Key **w** = Saving the present configuration in the "./data/config.json" file
+  * Key **x** = Loading the configuration from the "./data/config.json" file
 
 
 ## Mire
 
-Your aim here is to have a rectangle projected. For that, you will move around the actual projection (represented by the mire in this mode). You can translate and rotate along all 3 axis, and control the ratio of the displayed rectangle.
-
-  * Keys "k, l, m, o, i, p" = moving the rectangle along X, Y and Z axis
-  * Keys "u/U"  = changing the ratio of the rectangle
-  * Keys "K, L, O, M, I, P"  = rotating the rectangle along X, Y and Z axis
-
-First you should center the red cross on the center, then scale things up, and finish by aligning the borders.
-
+Your aim here is to transform the actual shape on your screen so that it becomes a rectangle once projected. Click on the 4 corners of the quad displayed and just move each to their associated corner on your projection space (table, wall...).
 
 ## Camera
 
-There are two camera mode. One where you see the whole camera, the other when you have only the ROI. In this situation, we only want to update the camera, not scan completely (because it would take way more time). So we use the key "8" and not the key "0" to update what the camera see.
+There are two camera mode. One where you see the whole camera, the other when you have only the ROI (Region Of Interest). In this situation, we only want to update the camera, not scan completely (because it would take way more time). So we use the key **F8** and not the key **F10** to update what the camera see.
 
 First of all, you need to select not only the camera you want to use, but its mode (resolution + fps). For that, processing will start by outputting at the beginning of the program all possible camera configuration. At the beginning of each line is a number, the id of the configuration. Open the config.json file, search for "idCam" and replace the value in the JSON with the number of the camera configuration you want.
 
-You begin in the first mode, where you can "click" to select the four point of a quadrilateral defining the ROI.
+Now, in the first mode (where you can see the whole camera), click on each corner of the quad (in white) one by one, and move them to fit what part of your camera stream you want to scan. If you need more precision, you can use the **o, k, l, m** keys to move the selected corner one pixel at a time, with your keyboard. You can modify the position of the corners from the second mode two (where you see the projected ROI), which is very practical to check and fine tune your project.
 
-Then you play with v and b (inverse: V and B) to make modification on the optical deformation. It takes a bit of practice to see how it's working… if you mess things up, you can press "n" for resetting things.
+Best would be to draw a grid, scan it, and try to match it with the virtual grid displayed when you're in the second camera mode. It all sounds a bit messy, but once you've done it once it becomes straight forward!
 
 
 ## Colors
@@ -92,22 +86,22 @@ The Recognition mode is separated in 7 mode
 
 1.  **Gray level**
  * You can here control how bright will be the flash when you scan.
- * Key "e/E" modify how bright is the top of the flash.
- * Key "r/R" modify how bright is the bottom of the flash.
+ * Key **e/E** modify how bright is the top of the flash.
+ * Key **r/R** modify how bright is the bottom of the flash.
 
 2.  **ROI**
- * This mode will display again what you're getting from the camera. Similar to the "zoomed" mode of the camera mode. Nothing much to say or play with here.
+ * This mode will display again what you're getting from the camera. Similar to the *zoomed/ROI* mode of the camera display. Nothing much to say or play with here.
 
 3.  **Back**
   * Here you will separate signal from noise. We do so by filtering upon the saturation value. If it's colored, then it's of interest. Sp let's not draw in gray!
-  * Key "z/Z" = changing the threshold for the saturation. Good values are around 0.2 and 0.35.
-  * Legacy code have that Key "a/A" is used for brightness threshold, but it has never been of much use. Put that value at max if it's not the case.
+  * Key **z/Z** = changing the threshold for the saturation. Good values are around 0.2 and 0.35.
+  * Legacy code have that Key **a/A** is used for brightness threshold, but it has never been of much use. Put that value at max if it's not the case.
 
 4.  **Color**
   * Here you want to define the colors you want to have. Right now we're forced to have 4 colors. If you want less, just make an empty interval for one. If you want more… ask us!
   * In this mode you will see three things. A chromatic wheel in the middle. An histograms of frequency of each hue in the drawing. And some intervals of colors. Those are the intervals defining which colors you want. You can see a white cursor on one of the boundaries of the histograms. This will help you defining the intervals of colors you want.
-  * Key "q/Q" = moving around the cursor between all the boundaries
-  * Key "s/S" = changing the value of the cursor (and hence altering the intervals themselves)
+  * Key **q/Q** = moving around the cursor between all the boundaries
+  * Key **s/S** = changing the value of the cursor (and hence altering the intervals themselves)
 
 5.  **Area**
   * In this mode, you're not seeing the altered camera pictured anymore, you see how the areas (and their colors) are being displayed. This is what will be used in your project.
