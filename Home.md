@@ -26,7 +26,7 @@ For now, we consider it to be a whole (take one, take all). If the demand emerge
 
 We expect you here to aim for the whole shebang: from the paper (camera) to the paper (projector) with a 1:1 scale. For that, you need to to the following step (each describe in its own section) in order. Some of those steps are meant to be automated in later updates.
 
-The only requirement, beyond having a recent (to the day of writing = ver3) version of processing, is to have installed the official processing video library.
+This code do (should?) work with Processing 3.*. Library wise, you need the official **processing video** library, and deadpixel's **Keystone** library. Both can be directly found from the IDE in "Add Library...".
 
 First, launch a working template, and start the configuration there.
 
