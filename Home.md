@@ -31,24 +31,26 @@ This code do (should?) work with Processing 3.*. Library wise, you need the offi
 First, launch a working template, and start the configuration there.
 
 1.  **Mire** First your aim is to be sure you're projecting a rectangle on your projection surface (for now, we'll suppose you project on a table). When not projecting perfectly frontaly, the image is distorted, and we use the mire (in config menu) to help setting up the keystone to get a rectangle.
-1.  **Camera** Once you're projecting right, what we want is to select the region of interest (ROI) of the camera (in the config menu). Once this selection is done, we then need to correct the geometric deformation.
-1.  **Colors** Now that the optical configuration is done, you need to make sure the recognition is OK. This means dealing with signal/noise to get the drawing, then selecting the range of colors you want.
-1.  **Have fun** Obviously the most important step, don't mess it up!
+1.  **Camera** Once you're projecting right, what we want is to select the region of interest (ROI) of the camera (in the config menu).
+1.  **Colors** Now that the optical configuration is done, you need to make sure the recognition is OK. This means dealing with signal/noise to get the drawing and not the background, and then selecting the ranges of color you want.
+1.  **Have fun** Obviously the most important step, don't mess this one up ;)
 
-Getting a picture of the camera is not always straightforward, especially with the flickering of the video projector. A recommendation is to have a software on the side helping fidgeting with the parameters of your camera. You should get rid of "auto white balance", "auto exposure" and "auto gain" / "auto zoom" if you have them. Basically go manual. Then play with the exposure to have a "decent" picture. A recommendation of such software on Linux is "Video4Linux" and its control panel.
+Getting a picture of the camera is not always straightforward, especially with the flickering of the video projector. A recommendation is to have a software on the side helping fidgeting with the parameters of your camera. You should get rid of "auto white balance", "auto exposure" and "auto gain" / "auto zoom" if you have them. Basically go manual. Then play with the exposure to have a "decent" picture.
+
+A recommendation of such software on Linux is "Video4Linux" and its control panel.
 
 
 ## Config Menu
 
 When using the library, one key is set to trigger the config menu. In it, you will have three different mode. One will be the Mire, one will be the Camera, and the other is Recognition, which is a whole mode about image recognition.
 
-In this mode, the keys you defined for your projects don't apply anymore, a new set of keys to modify parameters of the program. When making sense, we try to use the "Shift = inverse" paradigm. If "k" move to the left, "K" will move to the right. These parametre are stored as JSON in a config.JSON files. Some times it might be easier to edit directly this file (either for big modification, or to reset things). 
+In this mode, the keys you defined for your projects don't apply anymore, a new set of keys to modify parameters of the program. When making sense, we try to use the **Shift = inverse** paradigm. If **k** move to the left, **K** will move to the right. These parameters are stored as JSON in the *config.JSON* file found in the *data* folder. Some times it might be easier to edit directly this file (either for big modification, or to reset things). 
 
 The main keys to navigate are as follow :
 
   * Key **F1** = Core mode, where your code will be played and shown
-  * Key **F2** = Mire Mode
-  * Key **F3** = Camera mode (pressing it again will switch within the two camera modes)
+  * Key **F2** = Mire Mode (pressing it again will switch within the two Mire modes)
+  * Key **F3** = Camera mode (pressing it again will switch within the two Camera modes)
   * Key **F4** = Recognition mode (pressing it again will switch within the multiple Recognition modes)
   * Key **F6** = testing on an image (the test image should be at "./data/testDrawing.png")
   * Key **F7** = Debugging mode. It displays value and the mode you're in. Pressing it multiple time will vary the kind of information displayed.
@@ -84,33 +86,34 @@ The Recognition mode is separated in 7 mode
 
 
 
-1.  **Gray level**
+1.  **Flash**
  * You can here control how bright will be the flash when you scan.
  * Key **e/E** modify how bright is the top of the flash.
  * Key **r/R** modify how bright is the bottom of the flash.
 
 2.  **ROI**
- * This mode will display again what you're getting from the camera. Similar to the *zoomed/ROI* mode of the camera display. Nothing much to say or play with here.
+ * This mode will display again what you're getting from the camera. Similar to the *Camera ROI* mode of the camera display. Nothing much to say or play with here.
 
-3.  **Back**
-  * Here you will separate signal from noise. We do so by filtering upon the saturation value. If it's colored, then it's of interest. Sp let's not draw in gray!
-  * Key **z/Z** = changing the threshold for the saturation. Good values are around 0.2 and 0.35.
-  * Legacy code have that Key **a/A** is used for brightness threshold, but it has never been of much use. Put that value at max if it's not the case.
+3.  **Signal vs Noise**
+  * As the title sums it up, here we want to separate signal from noise. We do so by filtering upon both the white-ness and the saturation value. If it's colored and not too close to white, then it's of interest.
+  * Key **z/Z** change the threshold for the saturation. Good starting values are around 0.2 and 0.35.
+  * Key **a/A** change the threshold for luminance/white-ness. Good starting  values are around 110 and 160.
 
-4.  **Color**
-  * Here you want to define the colors you want to have. Right now we're forced to have 4 colors. If you want less, just make an empty interval for one. If you want more… ask us!
+Pressing both set of keys will update in real-time the output, so you don't hesitate to play with them in order to get the best result. A warning tho: it will only update the image, not redo a whole scan (because that would be too heavy), so once you're done, do a whole scan if needed.
+
+4.  **Color Histogram**
+  * Here you want to define the colors you want to have. Right now we're forced to have 4 colors. If you want less, just make an empty interval for one. If you want more... ask us!
   * In this mode you will see three things. A chromatic wheel in the middle. An histograms of frequency of each hue in the drawing. And some intervals of colors. Those are the intervals defining which colors you want. You can see a white cursor on one of the boundaries of the histograms. This will help you defining the intervals of colors you want.
   * Key **q/Q** = moving around the cursor between all the boundaries
   * Key **s/S** = changing the value of the cursor (and hence altering the intervals themselves)
 
+As in previous mode, pressing both set of keys will update in real-time the output. So the same warning apply.
+
 5.  **Area**
-  * In this mode, you're not seeing the altered camera pictured anymore, you see how the areas (and their colors) are being displayed. This is what will be used in your project.
+  * In this mode, you're not seeing the altered camera pictured anymore, you see how the areas (and their colors) are being displayed. This is what will be used in your project. Nothing to play with here, just a place to be proud of your (hopefully!) magnificent result.
 
 6.  **Contour**
-  * Helps seeing how the contours of the shape are getting recognised. Diagnostic tool nothing to act upon in this mode.
-
-7.  **Oriented**
-  * Nothing much here, work in progress
+  * Displays the areas all in the same red-ish color, and display their contour in stronger red. It's helpful to check if the contours have been well calculated as well as checking the kind of shape recognized (between DOT, LINE, FILLED and GAP).
 
 ## 
 
