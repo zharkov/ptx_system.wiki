@@ -87,33 +87,33 @@ The Recognition mode is separated in 7 mode
 
 
 1.  **Flash**
- * You can here control how bright will be the flash when you scan.
+You can here control how bright will be the flash when you scan.
  * Key **e/E** modify how bright is the top of the flash.
  * Key **r/R** modify how bright is the bottom of the flash.
 
 2.  **ROI**
- * This mode will display again what you're getting from the camera. Similar to the *Camera ROI* mode of the camera display. Nothing much to say or play with here.
+This mode will display again what you're getting from the camera. Similar to the *Camera ROI* mode of the camera display. Nothing much to say or play with here.
 
 3.  **Signal vs Noise**
-  * As the title sums it up, here we want to separate signal from noise. We do so by filtering upon both the white-ness and the saturation value. If it's colored and not too close to white, then it's of interest.
+As the title sums it up, here we want to separate signal from noise. We do so by filtering upon both the white-ness and the saturation value. If it's colored and not too close to white, then it's of interest.
   * Key **z/Z** change the threshold for the saturation. Good starting values are around 0.2 and 0.35.
   * Key **a/A** change the threshold for luminance/white-ness. Good starting  values are around 110 and 160.
 
 Pressing both set of keys will update in real-time the output, so you don't hesitate to play with them in order to get the best result. A warning tho: it will only update the image, not redo a whole scan (because that would be too heavy), so once you're done, do a whole scan if needed.
 
 4.  **Color Histogram**
-  * Here you want to define the colors you want to have. Right now we're forced to have 4 colors. If you want less, just make an empty interval for one. If you want more... ask us!
-  * In this mode you will see three things. A chromatic wheel in the middle. An histograms of frequency of each hue in the drawing. And some intervals of colors. Those are the intervals defining which colors you want. You can see a white cursor on one of the boundaries of the histograms. This will help you defining the intervals of colors you want.
+Here you want to define the colors you want to have. Right now we're forced to have 4 colors. If you want less, just make an empty interval for one. If you want more... ask us!
+In this mode you will see three things. A chromatic wheel in the middle. An histograms of frequency of each hue in the drawing. And some intervals of colors. Those are the intervals defining which colors you want. You can see a white cursor on one of the boundaries of the histograms. This will help you defining the intervals of colors you want.
   * Key **q/Q** = moving around the cursor between all the boundaries
   * Key **s/S** = changing the value of the cursor (and hence altering the intervals themselves)
 
 As in previous mode, pressing both set of keys will update in real-time the output. So the same warning apply.
 
 5.  **Area**
-  * In this mode, you're not seeing the altered camera pictured anymore, you see how the areas (and their colors) are being displayed. This is what will be used in your project. Nothing to play with here, just a place to be proud of your (hopefully!) magnificent result.
+In this mode, you're not seeing the altered camera pictured anymore, you see how the areas (and their colors) are being displayed. This is what will be used in your project. Nothing to play with here, just a place to be proud of your (hopefully!) magnificent result.
 
 6.  **Contour**
-  * Displays the areas all in the same red-ish color, and display their contour in stronger red. It's helpful to check if the contours have been well calculated as well as checking the kind of shape recognized (between DOT, LINE, FILLED and GAP).
+Displays the areas all in the same red-ish color, and display their contour in stronger red. It's helpful to check if the contours have been well calculated as well as checking the kind of shape recognized (between DOT, LINE, FILLED and GAP).
 
 ## 
 
