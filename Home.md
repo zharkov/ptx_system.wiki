@@ -78,13 +78,11 @@ Best would be to draw a grid, scan it, and try to match it with the virtual grid
 
 ## Colors
 
-Now you should have a "1:1" ratio between the drawing and the projection. It's time to deal with color regognition. What you want here is two main things. Firstly, to manage to isolate the signal (the drawing) from the noise (the background). Secondly, to manage to segregate the colors of your choice.
+Now you should have a *1:1* ratio between the drawing and the projection. It's time to deal with color regognition. What you want here is two main things. Firstly, to manage to isolate the signal (the drawing) from the noise (the background). Secondly, to manage to segregate the colors of your choice.
 
-In this mode, it can be useful to not do a full scan (Key "0") but just an update of the current picture (Key "9"). It can accelerate the setup.
+In this mode, it can be useful to not do a full scan (Key **F10**) but just an update of the current picture (Key **F9**). It can accelerate the setup.
 
-The Recognition mode is separated in 7 mode
-
-
+The Recognition mode is separated in 6 mode.
 
 1.  **Flash**
 
