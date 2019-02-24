@@ -44,7 +44,7 @@ A recommendation of such software on Linux is "Video4Linux" and its control pane
 
 When using the library, one key is set to trigger the config menu. In it, you will have three different mode. One will be the Mire, one will be the Camera, and the other is Recognition, which is a whole mode about image recognition.
 
-In this mode, the keys you defined for your projects don't apply anymore, a new set of keys to modify parameters of the program. When making sense, we try to use the **Shift = inverse** paradigm. If **k** move to the left, **K** will move to the right. These parameters are stored as JSON in the *config.JSON* file found in the *data* folder. Some times it might be easier to edit directly this file (either for big modification, or to reset things). 
+In this mode, the keys you defined for your projects don't apply anymore, a new set of keys to modify parameters of the program. When making sense, we try to use the *Shift = inverse* paradigm. If **k** move to the left, **K** will move to the right. These parameters are stored as JSON in the *config.JSON* file found in the *data* folder. Some times it might be easier to edit directly this file (either for big modification, or to reset things). 
 
 The main keys to navigate are as follow :
 
