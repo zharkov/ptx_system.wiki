@@ -9,7 +9,7 @@ The library is defined in 5 parts:
 
 
 
-*   **The core** is feed a rectangular image. It will analyses it and give you back a list of areas. Each area has a list of all pixels forming its surface, all pixel forming its perimetre, its center (weighted by pixel), color, shape description, relation to other areas and many other things you'll find explicited elsewhere.
+*   **The core** is fed a rectangular image. It will analyses it and give you back a list of areas. Each area has a list of all pixels forming its surface, all pixel forming its perimetre, its center (weighted by pixel), color, shape description, relation to other areas and many other things you'll find explicited elsewhere.
 *   **Cam + Trapeze** will allow you to use a picture directly from the camera (and help you selecting which section of the camera you want to analyze)
 *   **Keystone** has a mirror aim : to allow you to project back what you want to draw on top of what you scanned with the camera. Useful when the camera and video projector is not perfectly aligned. So always.
 *   **Configuration Interface** In the best of the world, everything would work out of the box. This one is for all the other cases. It will help you parametrise everything and diagnose when you're having issues.
